@@ -8,11 +8,16 @@ on: # yamllint disable-line rule:truthy
 permissions:
     contents: "read" # for checkout
 
+concurrency:
+    group: "${{ github.workflow }}-${{ github.ref }}"
+    cancel-in-progress: false
+
 jobs:
     update-data:
         name: "Update AI Model Registry Data"
         if: "github.repository == 'anolilab/ai-models'"
         runs-on: "ubuntu-latest"
+        timeout-minutes: 120
         permissions:
             contents: "write"
 
