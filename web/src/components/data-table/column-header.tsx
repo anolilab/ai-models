@@ -1,5 +1,5 @@
-import type { RowData } from "@tanstack/react-table";
 import { ArrowDownIcon, ArrowUpIcon, CaretSortIcon, EyeNoneIcon } from "@radix-ui/react-icons";
+import type { RowData } from "@tanstack/react-table";
 import type { LegacyColumn } from "@tanstack/react-table/legacy";
 import type { ReactElement } from "react";
 

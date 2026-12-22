@@ -1,5 +1,5 @@
 import { flexRender } from "@tanstack/react-table";
-import type { LegacyCell, LegacyHeader, LegacyHeaderGroup, LegacyRow, LegacyReactTable } from "@tanstack/react-table/legacy";
+import type { LegacyCell, LegacyHeader, LegacyHeaderGroup, LegacyReactTable, LegacyRow } from "@tanstack/react-table/legacy";
 import type { VirtualItem, Virtualizer } from "@tanstack/react-virtual";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import type { JSX, RefObject } from "react";

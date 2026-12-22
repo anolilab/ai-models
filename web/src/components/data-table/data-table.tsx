@@ -66,7 +66,7 @@ interface DataTableProps<TData extends ExportableData> {
     filterStrategy?: FilterStrategy;
 
     // Column definitions generator
-    getColumns: (handleRowDeselection: ((rowId: string) => void) | null | undefined) => LegacyColumnDef<TData, any>[];
+    getColumns: (handleRowDeselection: ((rowId: string) => void) | null | undefined) => LegacyColumnDef<TData, unknown>[];
     // ID field in TData for tracking selected items
     idField: keyof TData;
     // Custom page size options

@@ -1,7 +1,7 @@
 "use client";
 
-import type { RowData } from "@tanstack/react-table";
 import { ChevronLeftIcon, ChevronRightIcon, DoubleArrowLeftIcon, DoubleArrowRightIcon } from "@radix-ui/react-icons";
+import type { RowData } from "@tanstack/react-table";
 import type { LegacyReactTable } from "@tanstack/react-table/legacy";
 
 import { Button } from "@/components/ui/button";
