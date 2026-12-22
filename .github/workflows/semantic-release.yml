@@ -30,12 +30,12 @@ jobs:
 
         steps:
             - name: "Harden Runner"
-              uses: "step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920" # v2.20.0
+              uses: "step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c" # v2.24.1
               with:
                   egress-policy: "audit"
 
             - name: "Wait for workflows to succeed"
-              uses: "lewagon/wait-on-check-action@1d57e2c51a58d812d2765e036a028b6bdb5a6154" # v1.8.1
+              uses: "lewagon/wait-on-check-action@369769072fe522a3a8a85c03c96af1e5242a1994" # v1.9.1
               timeout-minutes: 20
               with:
                   ref: "${{ github.event.pull_request.head.sha || github.sha }}"
@@ -46,7 +46,7 @@ jobs:
                   ignore-checks: "lock-closed / lock-closed, Socket Security: Pull Request Alerts, Dependabot"
 
             - name: "Git checkout"
-              uses: "actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10" # v6.0.3
+              uses: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1" # v7.0.1
               with:
                   fetch-depth: 0
                   token: "${{ secrets.SEMANTIC_RELEASE_GITHUB_TOKEN }}"
@@ -57,10 +57,13 @@ jobs:
 
             - name: "Setup resources and environment"
               id: "setup"
-              uses: "anolilab/workflows/step/setup@b7c2014dc8b1f022a340111874e6c13346e17598" # main
+              uses: "anolilab/workflows/step/setup@24c7a0fcf8d2b5c679592b083229f6abf2fda0e0" # v26.1.0
               with:
                   run-signatures-audit: "false"
-                  node-version: "22.x"
+                  # semantic-release 26 and its plugins need Node >=26.13.
+                  node-version: "26.15.1"
+                  # Node 26 no longer ships corepack; the setup step installs pnpm itself.
+                  enable-corepack: "false"
                   cache-prefix: "semantic-release"
 
             - name: "Build Production"
@@ -82,7 +85,7 @@ jobs:
                   fi
 
             - name: "Upload code coverage to codecov"
-              uses: "anolilab/workflows/step/codecov@b7c2014dc8b1f022a340111874e6c13346e17598" # main
+              uses: "anolilab/workflows/step/codecov@24c7a0fcf8d2b5c679592b083229f6abf2fda0e0" # v26.1.0
               with:
                   run-lint: "false"
                   codecov-token: "${{ secrets.CODECOV_TOKEN }}"

@@ -32,19 +32,19 @@ jobs:
             codecov: "${{ steps.changes.outputs.codecov }}"
         steps:
             - name: "Harden Runner"
-              uses: "step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920" # v2.20.0
+              uses: "step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c" # v2.24.1
               with:
                   egress-policy: "audit"
 
             - name: "Git checkout"
-              uses: "actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10" # v6.0.3
+              uses: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1" # v7.0.1
               env:
                   GIT_COMMITTER_NAME: "GitHub Actions Shell"
                   GIT_AUTHOR_NAME: "GitHub Actions Shell"
                   EMAIL: "github-actions[bot]@users.noreply.github.com"
 
             - name: "Check for file changes"
-              uses: "dorny/paths-filter@7b450fff21473bca461d4b92ce414b9d0420d706" # v4.0.2
+              uses: "dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d" # v4.0.3
               id: "changes"
               with:
                   token: "${{ github.token }}"
@@ -63,11 +63,11 @@ jobs:
                 # build toolchain (vite, rolldown, oxc-parser) declares
                 # engines.node "^20.19.0 || >=22.12.0" and ships no native binding that
                 # loads on them — `packem build` dies on "Cannot find native binding".
-                node_version: ["20", "22", "24"]
+                node_version: ["22.24.0", "24.24.0"]
                 # On the other platforms, we only test the lts node version
                 include:
                     - os: "macos-latest"
-                      node_version: "22"
+                      node_version: "22.24.0"
                       # - os: "windows-latest"
                       #  node_version: "22"
             fail-fast: false
@@ -76,12 +76,12 @@ jobs:
             NODE: "${{ matrix.node_version }}"
         steps:
             - name: "Harden Runner"
-              uses: "step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920" # v2.20.0
+              uses: "step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c" # v2.24.1
               with:
                   egress-policy: "audit"
 
             - name: "Git checkout ${{ env.HEAD_REPOSITORY }}:${{ env.HEAD_REF }}"
-              uses: "actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10" # v6.0.3
+              uses: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1" # v7.0.1
               env:
                   GIT_COMMITTER_NAME: "GitHub Actions Shell"
                   GIT_AUTHOR_NAME: "GitHub Actions Shell"
@@ -93,22 +93,17 @@ jobs:
 
             - name: "Derive appropriate SHAs for base and head for `nx affected` commands"
               id: "setSHAs"
-              uses: "nrwl/nx-set-shas@afb73a62d26e41464e9254689e1fd6122ee683c1" # v5.0.1
+              uses: "nrwl/nx-set-shas@e602fada7ad5987b0f7b1905e7a99ea1c661514c" # v5.1.0
 
             - name: "Setup resources and environment"
               id: "setup"
-              uses: "anolilab/workflows/step/setup@b7c2014dc8b1f022a340111874e6c13346e17598" # main
+              uses: "anolilab/workflows/step/setup@24c7a0fcf8d2b5c679592b083229f6abf2fda0e0" # v26.1.0
               with:
                   node-version: "${{ matrix.node_version }}"
                   install-packages: "false"
                   # npm@latest no longer supports every node version in this matrix,
                   # and tests do not need it: the upgrade is for publish provenance.
                   upgrade-npm-version: "false"
-
-            - name: "Remove node-sass from unsupported node versions"
-              shell: "bash"
-              if: "matrix.os == 'macos-latest' || matrix.node_version != '20'"
-              run: "pnpm remove --filter packem node-sass"
 
             - name: "Install packages"
               shell: "bash"
@@ -139,7 +134,7 @@ jobs:
               run: |
                   files="${{ steps.files.outputs.all_changed_files }}";
 
-                  if [[ ${{ matrix.os }} == "ubuntu-latest" && ${{ matrix.node_version }} == 20 ]]; then
+                  if [[ ${{ matrix.os }} == "ubuntu-latest" && ${{ matrix.node_version }} == 24.24.0 ]]; then
                       pnpm run test:affected:coverage --files=${files//\\/\/}
                   else
                       pnpm run test:affected --files=${files//\\/\/}
@@ -158,8 +153,8 @@ jobs:
                   fi
 
             - name: "Upload code coverage to codecov"
-              if: "matrix.os == 'ubuntu-latest' && matrix.node_version == 20"
-              uses: "anolilab/workflows/step/codecov@b7c2014dc8b1f022a340111874e6c13346e17598" # main
+              if: "matrix.os == 'ubuntu-latest' && matrix.node_version == '24.24.0'"
+              uses: "anolilab/workflows/step/codecov@24c7a0fcf8d2b5c679592b083229f6abf2fda0e0" # v26.1.0
               with:
                   run-lint: "needs.files-changed.outputs.codecov == 'true'"
                   codecov-token: "${{ secrets.CODECOV_TOKEN }}"
@@ -180,7 +175,7 @@ jobs:
             # If any jobs we depend on fail, we will fail since this is a required check
             # NOTE: A timeout is considered a failure
             - name: "Harden Runner"
-              uses: "step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920" # v2.20.0
+              uses: "step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c" # v2.24.1
               with:
                   egress-policy: "audit"
 

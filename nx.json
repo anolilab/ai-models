@@ -73,7 +73,7 @@
         "production": ["default"]
     },
     "parallel": 5,
-    "extends": "@nrwl/workspace/presets/npm.json",
+    "extends": "nx/presets/npm.json",
     "defaultBase": "main",
     "$schema": "./node_modules/nx/schemas/nx-schema.json"
 }

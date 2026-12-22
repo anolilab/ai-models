@@ -1,4 +1,4 @@
-import { useConsentManager } from "@c15t/react";
+import { useConsent } from "@c15t/react";
 
 /**
  * The subset of the PostHog client this hook wraps. The instance is loaded lazily in the
@@ -30,8 +30,7 @@ if (globalThis.window !== undefined) {
 
 // Export a hook to use PostHog in components with consent check
 export const usePostHog = (): Record<string, unknown> => {
-    const { consents } = useConsentManager();
-    const hasAnalyticsConsent = consents.measurement;
+    const hasAnalyticsConsent = useConsent("measurement");
 
     // Always call the hook if available, but return empty object if not
     const posthogInstance: Partial<PostHogClient> = usePH ? usePH() : {};

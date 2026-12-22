@@ -1,15 +1,8 @@
 "use client";
 
-import type { ColumnDef, ColumnResizeMode, ColumnSizingState } from "@tanstack/react-table";
-import {
-    getCoreRowModel,
-    getFacetedRowModel,
-    getFacetedUniqueValues,
-    getFilteredRowModel,
-    getPaginationRowModel,
-    getSortedRowModel,
-    useReactTable,
-} from "@tanstack/react-table";
+import type { ColumnResizeMode, ColumnSizingState, RowSelectionState } from "@tanstack/react-table";
+import type { LegacyColumnDef } from "@tanstack/react-table/legacy";
+import { getCoreRowModel, getFacetedRowModel, getFacetedUniqueValues, getFilteredRowModel, getPaginationRowModel, getSortedRowModel, useLegacyTable } from "@tanstack/react-table/legacy";
 import type { ReactNode } from "react";
 import { useCallback, useEffect, useMemo, useReducer, useRef } from "react";
 
@@ -28,9 +21,9 @@ import { createKeyboardNavigationHandler } from "./utils/keyboard-navigation";
 import { usePerformanceMonitor } from "./utils/performance-utils";
 import { createColumnSizingHandler, createPaginationHandler } from "./utils/table-state-handlers";
 
-type RowSelectionUpdater = (prev: Record<string, boolean>) => Record<string, boolean>;
+type RowSelectionUpdater = (prev: RowSelectionState) => RowSelectionState;
 
-interface DataTableProps<TData extends ExportableData, TValue> {
+interface DataTableProps<TData extends ExportableData> {
     classes?: {
         root?: string;
         table?: string;
@@ -73,7 +66,7 @@ interface DataTableProps<TData extends ExportableData, TValue> {
     filterStrategy?: FilterStrategy;
 
     // Column definitions generator
-    getColumns: (handleRowDeselection: ((rowId: string) => void) | null | undefined) => ColumnDef<TData, TValue>[];
+    getColumns: (handleRowDeselection: ((rowId: string) => void) | null | undefined) => LegacyColumnDef<TData, any>[];
     // ID field in TData for tracking selected items
     idField: keyof TData;
     // Custom page size options
@@ -208,7 +201,7 @@ const tableReducer = (state: TableState, action: TableAction): TableState => {
     }
 };
 
-const DataTable = <TData extends ExportableData, TValue>({
+const DataTable = <TData extends ExportableData>({
     classes = {},
     config = {},
     containerHeight,
@@ -224,7 +217,7 @@ const DataTable = <TData extends ExportableData, TValue>({
     pageSizeOptions,
     renderToolbarContent,
     virtualizationOptions = {},
-}: DataTableProps<TData, TValue>): ReactNode => {
+}: DataTableProps<TData>): ReactNode => {
     // Performance monitoring (disabled in test environment)
     if (process.env.NODE_ENV !== "test") {
         usePerformanceMonitor("DataTable");
@@ -274,7 +267,7 @@ const DataTable = <TData extends ExportableData, TValue>({
     const { columnFilters, columnSizing, columnVisibility, pagination, selectedItemIds, sorting } = state;
 
     // Ref to store current rowSelection to avoid circular dependency
-    const rowSelectionRef = useRef<Record<string, boolean>>({});
+    const rowSelectionRef = useRef<RowSelectionState>({});
 
     // Set up data-table-filter if filterColumns are provided
     const filterData = useMemo(() => data, [data]);
@@ -349,7 +342,7 @@ const DataTable = <TData extends ExportableData, TValue>({
         if (!dataItems.length)
             return {};
 
-        const selection: Record<string, boolean> = {};
+        const selection: RowSelectionState = {};
         const dataLength = dataItems.length;
 
         for (let i = 0; i < dataLength; i++) {
@@ -388,7 +381,7 @@ const DataTable = <TData extends ExportableData, TValue>({
     );
 
     const handleRowSelectionChange = useCallback(
-        (updaterOrValue: RowSelectionUpdater | Record<string, boolean>) => {
+        (updaterOrValue: RowSelectionUpdater | RowSelectionState) => {
             // Determine the new row selection value
             const newRowSelection = typeof updaterOrValue === "function" ? updaterOrValue(rowSelectionRef.current) : updaterOrValue;
 
@@ -655,7 +648,7 @@ const DataTable = <TData extends ExportableData, TValue>({
     ]);
 
     // Set up the table with memoized configuration - React Compiler will optimize this
-    const table = useReactTable<TData>(tableOptions);
+    const table = useLegacyTable<TData>(tableOptions);
 
     // When client-side filtering is active, use the filtered row count for pagination display
     const displayedItemCount = useMemo(

@@ -1,6 +1,6 @@
 "use client";
 
-import type { Table } from "@tanstack/react-table";
+import type { LegacyReactTable } from "@tanstack/react-table/legacy";
 import type { ReactNode } from "react";
 
 import cn from "@/lib/utils";
@@ -27,7 +27,7 @@ interface DataTableToolbarProps<TData extends ExportableData> {
     getAllItems?: () => TData[];
     getSelectedItems?: () => Promise<TData[]>;
     headers?: string[];
-    table: Table<TData>;
+    table: LegacyReactTable<TData>;
     totalSelectedItems?: number;
     transformFunction?: DataTransformFunction<TData>;
 }

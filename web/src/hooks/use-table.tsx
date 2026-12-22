@@ -1,6 +1,6 @@
 import type { Model } from "@anolilab/ai-model-registry";
-import type { ColumnDef } from "@tanstack/react-table";
-import { createColumnHelper } from "@tanstack/react-table";
+import type { LegacyColumnDef } from "@tanstack/react-table/legacy";
+import { legacyCreateColumnHelper } from "@tanstack/react-table/legacy";
 import { Calendar, CheckSquare, Code, Database, DollarSign, File, FileText, Image, Music, Search, Video } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 
@@ -146,9 +146,9 @@ const parseDate = (dateString: string): Date | null => {
     return Number.isNaN(date.getTime()) ? null : date;
 };
 
-const columnHelper = createColumnHelper<ModelTableRow>();
+const columnHelper = legacyCreateColumnHelper<ModelTableRow>();
 
-const createSelectionColumn = (): ColumnDef<ModelTableRow> =>
+const createSelectionColumn = (): LegacyColumnDef<ModelTableRow> =>
     columnHelper.display({
         cell: ({ row }) => <Checkbox aria-label="Select row" checked={row.getIsSelected()} onCheckedChange={(value) => row.toggleSelected(!!value)} />,
         enableColumnFilter: false,
@@ -708,7 +708,7 @@ export interface ColumnFactoryOptions {
     enableSort?: boolean;
 }
 
-export const createColumnsFromConfig = (configs: ColumnConfig<ModelTableRow>[], options: ColumnFactoryOptions = {}): ColumnDef<ModelTableRow>[] =>
+export const createColumnsFromConfig = (configs: ColumnConfig<ModelTableRow>[], options: ColumnFactoryOptions = {}): LegacyColumnDef<ModelTableRow>[] =>
     configs.map((config) => {
         // TanStack's ColumnDef is a union (accessor / display / group), so the definition
         // cannot be built up field by field against that type. Assemble a record and
@@ -748,7 +748,7 @@ export const createColumnsFromConfig = (configs: ColumnConfig<ModelTableRow>[], 
             column.sortingFn = "basic";
         }
 
-        return column as unknown as ColumnDef<ModelTableRow>;
+        return column as unknown as LegacyColumnDef<ModelTableRow>;
     });
 
 export const createExportConfig = (configs: ColumnConfig<ModelTableRow>[], enabledColumns: string[]) => {

@@ -1,0 +1,19 @@
+diff --git a/lib/validate/validations.js b/lib/validate/validations.js
+index 83167d1501e8995cfd1f1fcbfaefe063b9ea3d92..88d87164f4de636710ca88258b3e42a0f2065c23 100644
+--- a/lib/validate/validations.js
++++ b/lib/validate/validations.js
+@@ -1,4 +1,4 @@
+-import CronParser from 'cron-parser';
++import { CronExpressionParser } from 'cron-parser';
+ import isPlainObj from 'is-plain-obj';
+ import validateNpmPackageName from 'validate-npm-package-name';
+ import { validations as edgeFunctionValidations } from '../edge_functions.js';
+@@ -10,7 +10,7 @@ import { functionsDirectoryCheck, isArrayOfObjects, isArrayOfStrings, isString,
+  */
+ const isValidCronExpression = (cron) => {
+     try {
+-        CronParser.parseExpression(cron);
++        CronExpressionParser.parse(cron);
+         return true;
+     }
+     catch {

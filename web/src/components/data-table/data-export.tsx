@@ -1,6 +1,6 @@
 "use client";
 
-import type { Table } from "@tanstack/react-table";
+import type { LegacyReactTable } from "@tanstack/react-table/legacy";
 import { DownloadIcon, Loader2 } from "lucide-react";
 import type { JSX } from "react";
 import { useState } from "react";
@@ -30,7 +30,7 @@ interface DataTableExportProps<TData extends ExportableData> {
     headers?: string[];
     selectedData?: TData[];
     size?: "sm" | "default" | "lg";
-    table: Table<TData>;
+    table: LegacyReactTable<TData>;
     transformFunction?: DataTransformFunction<TData>;
 }
 

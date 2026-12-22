@@ -1,5 +1,6 @@
-import type { Table } from "@tanstack/react-table";
+import type { RowData } from "@tanstack/react-table";
 import { flexRender } from "@tanstack/react-table";
+import type { LegacyReactTable } from "@tanstack/react-table/legacy";
 import type { CSSProperties, KeyboardEvent } from "react";
 import { useCallback, useMemo } from "react";
 
@@ -8,7 +9,7 @@ import cn from "@/lib/utils";
 
 import DataTableResizer from "./data-table-resizer";
 
-export interface RegularTableProps<TData> {
+export interface RegularTableProps<TData extends RowData> {
     className?: string;
     columns: any[];
     containerHeight?: number;
@@ -18,10 +19,10 @@ export interface RegularTableProps<TData> {
     enableStickyHeader?: boolean;
     onKeyDown?: (event: KeyboardEvent<HTMLTableElement>) => void;
     style?: CSSProperties;
-    table: Table<TData>;
+    table: LegacyReactTable<TData>;
 }
 
-export const RegularTable = <TData,>({
+export const RegularTable = <TData extends RowData,>({
     className,
     columns,
     containerHeight,

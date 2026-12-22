@@ -26,16 +26,24 @@ export default createConfig(
         ],
         jsx: false,
         react: false,
-        unicorn: false,
+        // @anolilab/eslint-config 31 turns type-aware rules on by itself.
         // Enable this after the lint errors are fixed.
-        // typescript: {
-        //    tsconfigPath: "tsconfig.json",
-        // },
+        typescript: {
+            isTypeAware: false,
+        },
+        unicorn: false,
     },
     {
         files: ["**/__tests__"],
         rules: {
             "unicorn/prefer-module": "off",
+        },
+    },
+    {
+        // Needs type information, which is off (see above).
+        files: ["**/*.test.ts"],
+        rules: {
+            "vitest/unbound-method": "off",
         },
     },
     {
