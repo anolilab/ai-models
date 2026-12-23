@@ -1,3 +1,15 @@
+## @anolilab/ai-model-registry [5.0.1](https://github.com/anolilab/ai-models/compare/%40anolilab%2Fai-model-registry%405.0.0...%40anolilab%2Fai-model-registry%405.0.1) (2026-12-23)
+
+### Bug Fixes
+
+* **deps:** repair CI and update every dependency to latest ([#115](https://github.com/anolilab/ai-models/issues/115)) ([c84ae72](https://github.com/anolilab/ai-models/commit/c84ae722980e5d4f8e707b08425388756d6904db))
+* **deps:** update all dependencies and fix security advisories ([#188](https://github.com/anolilab/ai-models/issues/188)) ([c61ebaa](https://github.com/anolilab/ai-models/commit/c61ebaae308741fd80e3c84776bc068f5309a7c1))
+
+### Miscellaneous Chores
+
+* **deps:** combine open Renovate dependency updates ([#129](https://github.com/anolilab/ai-models/issues/129)) ([e2c2269](https://github.com/anolilab/ai-models/commit/e2c2269c166983a9947459abf74d106f75ee7e2e))
+* point every Discord link at the anolilab server ([#116](https://github.com/anolilab/ai-models/issues/116)) ([9977870](https://github.com/anolilab/ai-models/commit/9977870a990a6bd177b87c4c2c3d5fbd27922005))
+
 ## @anolilab/ai-model-registry [5.0.0](https://github.com/anolilab/ai-models/compare/@anolilab/ai-model-registry@4.1.1...@anolilab/ai-model-registry@5.0.0) (2026-08-10)
 
 ### ⚠ BREAKING CHANGES
