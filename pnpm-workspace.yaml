@@ -19,6 +19,8 @@ blockExoticSubdeps: true
 
 # Scoped to vulnerable ranges; drop an entry once its parent resolves a patched version on its own.
 overrides:
+  # domutils <4.1.0 is quadratic on deeply nested nodes; no 3.x or 2.x release carries the fix.
+  "domutils@<4.1.0": ">=4.1.0 <5"
   "@opentelemetry/core@<2.8.0": ">=2.8.0 <3"
   "cron-parser@<5.10.1": ">=5.10.1 <6"
   "css-what@<8.1.0": ">=8.1.0"
@@ -80,3 +82,4 @@ packageExtensions:
 patchedDependencies:
   "@netlify/config@24.6.0": patches/@netlify__config@24.6.0.patch
   "@netlify/functions-dev@1.3.0": patches/@netlify__functions-dev@1.3.0.patch
+  domutils@4.1.2: patches/domutils@4.1.2.patch
