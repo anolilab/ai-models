@@ -1,0 +1,21 @@
+diff --git a/dist/main.js b/dist/main.js
+index c1f26d06eeb5a85be5b01df92118b3f17d432241..ae1772d3ae67c87a9d69141e3eb552757539a6a4 100644
+--- a/dist/main.js
++++ b/dist/main.js
+@@ -14,14 +14,14 @@ import extractZip from "extract-zip";
+ import { basename, extname } from "path";
+ import { version as nodeVersion } from "process";
+ import { headers as netlifyHeaders, renderFunctionErrorPage } from "@netlify/dev-utils";
+-import CronParser from "cron-parser";
++import { CronExpressionParser } from "cron-parser";
+ import semver from "semver";
+ var BACKGROUND_FUNCTION_SUFFIX = "-background";
+ var TYPESCRIPT_EXTENSIONS = /* @__PURE__ */ new Set([".cts", ".mts", ".ts"]);
+ var V2_MIN_NODE_VERSION = "18.14.0";
+ var difference = (setA, setB) => new Set([...setA].filter((item) => !setB.has(item)));
+ var getNextRun = function(schedule) {
+-  const cron = CronParser.parseExpression(schedule, {
++  const cron = CronExpressionParser.parse(schedule, {
+     tz: "Etc/UTC"
+   });
+   return cron.next().toDate();

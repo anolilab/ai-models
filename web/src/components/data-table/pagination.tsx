@@ -1,7 +1,8 @@
 "use client";
 
 import { ChevronLeftIcon, ChevronRightIcon, DoubleArrowLeftIcon, DoubleArrowRightIcon } from "@radix-ui/react-icons";
-import type { Table } from "@tanstack/react-table";
+import type { RowData } from "@tanstack/react-table";
+import type { LegacyReactTable } from "@tanstack/react-table/legacy";
 
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -17,15 +18,15 @@ const getButtonSizeClass = (size: "sm" | "default" | "lg") => {
     }
 };
 
-interface DataTablePaginationProps<TData> {
+interface DataTablePaginationProps<TData extends RowData> {
     pageSizeOptions?: number[]; // Custom page size options
     size?: "sm" | "default" | "lg"; // Size prop for components
-    table: Table<TData>;
+    table: LegacyReactTable<TData>;
     totalItems?: number; // Total number of items from API
     totalSelectedItems?: number; // Total selected items across all pages
 }
 
-export function DataTablePagination<TData>({
+export function DataTablePagination<TData extends RowData>({
     pageSizeOptions = [10, 20, 30, 40, 50], // Default options if none provided
     size = "default",
     table,

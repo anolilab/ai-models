@@ -1,4 +1,5 @@
-import type { Table } from "@tanstack/react-table";
+import type { RowData } from "@tanstack/react-table";
+import type { LegacyReactTable } from "@tanstack/react-table/legacy";
 import type { KeyboardEvent } from "react";
 
 // The `row-` prefix on a rendered row id.
@@ -11,7 +12,7 @@ const ROW_ID_PREFIX = /^row-/;
  * - Space to toggle selection
  * - Enter to activate/view a row
  */
-export const createKeyboardNavigationHandler = <TData>(table: Table<TData>, onRowActivate?: (row: TData, rowIndex: number) => void) => (e: KeyboardEvent) => {
+export const createKeyboardNavigationHandler = <TData extends RowData>(table: LegacyReactTable<TData>, onRowActivate?: (row: TData, rowIndex: number) => void) => (e: KeyboardEvent) => {
     // If the key is Space or Enter and we're not in an input/button, handle row selection/activation
     if ((e.key === " " || e.key === "Enter") && !(e.target as HTMLElement).matches("input, button, [role=\"button\"], [contenteditable=\"true\"]")) {
         // Prevent default behavior

@@ -6,7 +6,7 @@
   publish = "web/dist"
 
 [build.environment]
-  NODE_VERSION = "22"
+  NODE_VERSION = "22.24.0"
   
   # Ensure we're using pnpm
   NPM_FLAGS = "--version"

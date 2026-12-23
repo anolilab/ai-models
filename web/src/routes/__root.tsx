@@ -1,8 +1,7 @@
 /// <reference types="vite/client" />
 import "unfonts.css";
 
-import { ConsentBanner, ConsentDialog, ConsentManagerProvider } from "@c15t/react";
-import { baseTranslations } from "@c15t/translations/all";
+import { ConsentBanner, ConsentDialog, ConsentProvider, local, policyRulePresets } from "@c15t/react";
 import { createRootRouteWithContext, HeadContent, Outlet, Scripts, useRouterState } from "@tanstack/react-router";
 // eslint-disable-next-line import/no-extraneous-dependencies
 import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
@@ -35,6 +34,9 @@ const defaultKeywords
 const defaultOgImage = `${siteBaseUrl}images/og.png`;
 const defaultTwitterImage = `${siteBaseUrl}images/og.png`;
 
+// Every visitor gets the opt-in banner, wherever they are.
+const consentMode = local({ policyRules: [{ ...policyRulePresets.europeOptIn(), match: { isDefault: true } }] });
+
 const RootDocument = () => {
     const isFetching = useRouterState({ select: (s) => s.isLoading });
 
@@ -44,27 +46,17 @@ const RootDocument = () => {
                 <HeadContent />
             </head>
             <body className="h-screen w-screen" suppressHydrationWarning={true}>
-                <ConsentManagerProvider
+                <ConsentProvider
                     options={{
                         consentCategories: ["measurement", "necessary"],
-                        mode: "offline",
-                        store: {
-                            translationConfig: {
-                                defaultLanguage: "en",
-                                disableAutoLanguageSwitch: true,
-                                translations: {
-                                    de: baseTranslations.de,
-                                    en: baseTranslations.en,
-                                },
-                            },
-                        },
+                        mode: consentMode,
                     }}
                 >
                     <ConsentBanner />
                     <ConsentDialog />
                     <AnalyticsProvider>{isFetching ? <Loader /> : <Outlet />}</AnalyticsProvider>
                     <IconSpriteSheet />
-                </ConsentManagerProvider>
+                </ConsentProvider>
                 <Toaster richColors />
                 <TanStackRouterDevtools position="bottom-right" />
                 <Scripts />

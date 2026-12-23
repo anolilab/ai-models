@@ -154,7 +154,7 @@ const HomeComponent = () => {
             </header>
             <main>
                 <ClientOnly fallback={<SkeletonTable columns={isMobile ? 2 : 20} rows={15} />}>
-                    <DataTable<(typeof tableData)[0], unknown>
+                    <DataTable<(typeof tableData)[0]>
                         config={{
                             enableColumnResizing: false,
                             enableColumnVisibility: true,

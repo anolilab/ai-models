@@ -1,9 +1,10 @@
-import type { ColumnDef } from "@tanstack/react-table";
+import type { RowData } from "@tanstack/react-table";
+import type { LegacyColumnDef } from "@tanstack/react-table/legacy";
 
 /**
  * Extract default column sizes from column definitions.
  */
-export const extractDefaultColumnSizes = <TData>(columns: ColumnDef<TData, any>[]): Record<string, number> => {
+export const extractDefaultColumnSizes = <TData extends RowData>(columns: LegacyColumnDef<TData, any>[]): Record<string, number> => {
     const defaultSizing: Record<string, number> = {};
 
     columns.forEach((column) => {
@@ -20,7 +21,7 @@ export const extractDefaultColumnSizes = <TData>(columns: ColumnDef<TData, any>[
 /**
  * Initialize column sizes from defaults only (no localStorage).
  */
-export const initializeColumnSizes = <TData>(columns: ColumnDef<TData, any>[], setColumnSizing: (sizes: Record<string, number>) => void): void => {
+export const initializeColumnSizes = <TData extends RowData>(columns: LegacyColumnDef<TData, any>[], setColumnSizing: (sizes: Record<string, number>) => void): void => {
     // Only proceed if we have columns to work with
     if (columns.length === 0)
         return;

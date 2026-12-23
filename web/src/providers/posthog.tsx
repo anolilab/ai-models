@@ -1,4 +1,4 @@
-import { useConsentManager } from "@c15t/react";
+import { useConsent } from "@c15t/react";
 // eslint-disable-next-line import/no-named-as-default
 import posthog from "posthog-js";
 import type { FC, PropsWithChildren } from "react";
@@ -25,9 +25,7 @@ declare global {
 }
 
 export const AnalyticsProvider: FC<PropsWithChildren> = ({ children }) => {
-    const { consents } = useConsentManager();
-
-    const hasAnalyticsConsent = consents.measurement;
+    const hasAnalyticsConsent = useConsent("measurement");
 
     useEffect(() => {
         if (

@@ -1,17 +1,18 @@
 import { ArrowDownIcon, ArrowUpIcon, CaretSortIcon, EyeNoneIcon } from "@radix-ui/react-icons";
-import type { Column } from "@tanstack/react-table";
+import type { RowData } from "@tanstack/react-table";
+import type { LegacyColumn } from "@tanstack/react-table/legacy";
 import type { ReactElement } from "react";
 
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import cn from "@/lib/utils";
 
-interface DataTableColumnHeaderProps<TData, TValue> extends React.HTMLAttributes<HTMLDivElement> {
-    column: Column<TData, TValue>;
+interface DataTableColumnHeaderProps<TData extends RowData, TValue> extends React.HTMLAttributes<HTMLDivElement> {
+    column: LegacyColumn<TData, TValue>;
     title: string;
 }
 
-const DataTableColumnHeader = <TData, TValue>({ className, column, title }: DataTableColumnHeaderProps<TData, TValue>): ReactElement => {
+const DataTableColumnHeader = <TData extends RowData, TValue>({ className, column, title }: DataTableColumnHeaderProps<TData, TValue>): ReactElement => {
     if (!column.getCanSort()) {
         return <div className={cn(className)}>{title}</div>;
     }

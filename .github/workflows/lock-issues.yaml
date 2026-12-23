@@ -2,11 +2,15 @@ name: "Lock inactive issues and pull requests"
 
 on: # yamllint disable-line rule:truthy
     schedule:
-        - cron: "0 * * * *"
+        - cron: "30 3 * * *"
     workflow_dispatch: # yamllint disable-line rule:empty-values
 
 jobs:
     lock-closed:
-        uses: "anolilab/workflows/.github/workflows/lock-closed.yml@b7c2014dc8b1f022a340111874e6c13346e17598" # main
+        permissions:
+            discussions: "write"
+            issues: "write"
+            pull-requests: "write"
+        uses: "anolilab/workflows/.github/workflows/lock-closed.yml@24c7a0fcf8d2b5c679592b083229f6abf2fda0e0" # v26.1.0
         with:
             target-repo: "anolilab/ai-models"

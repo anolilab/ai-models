@@ -103,7 +103,7 @@ describe("provider Registry", () => {
                 // eslint-disable-next-line vitest/no-conditional-expect
                 expect.assertions(1);
                 // eslint-disable-next-line vitest/no-conditional-expect
-                expect(true).toBe(true);
+                expect(testModel).toBeUndefined();
             }
         });
 

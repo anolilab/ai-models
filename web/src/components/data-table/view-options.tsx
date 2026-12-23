@@ -1,6 +1,7 @@
 "use client";
 
-import type { Column, Table } from "@tanstack/react-table";
+import type { RowData } from "@tanstack/react-table";
+import type { LegacyColumn, LegacyReactTable } from "@tanstack/react-table/legacy";
 import { Eye, EyeOff, GripVertical, RotateCcw, Settings2 } from "lucide-react";
 import type { ReactElement } from "react";
 import * as React from "react";
@@ -14,13 +15,13 @@ import cn from "@/lib/utils";
 // Underscores, shown to the reader as spaces.
 const UNDERSCORE_PATTERN = /_/g;
 
-interface DataTableViewOptionsProps<TData> {
+interface DataTableViewOptionsProps<TData extends RowData> {
     columnMapping?: Record<string, string>;
     size?: "sm" | "default" | "lg";
-    table: Table<TData>;
+    table: LegacyReactTable<TData>;
 }
 
-export const DataTableViewOptions = <TData,>({ columnMapping, size = "default", table }: DataTableViewOptionsProps<TData>): ReactElement => {
+export const DataTableViewOptions = <TData extends RowData,>({ columnMapping, size = "default", table }: DataTableViewOptionsProps<TData>): ReactElement => {
     // Get columns that can be hidden
     const columns = React.useMemo(() => table.getAllColumns().filter((column) => typeof column.accessorFn !== "undefined" && column.getCanHide()), [table]);
 
@@ -148,7 +149,7 @@ export const DataTableViewOptions = <TData,>({ columnMapping, size = "default", 
 
     // Get column display label
     const getColumnLabel = useCallback(
-        (column: Column<TData, unknown>) => {
+        (column: LegacyColumn<TData, unknown>) => {
             // First check if we have a mapping for this column
             if (columnMapping && column.id in columnMapping) {
                 return columnMapping[column.id];

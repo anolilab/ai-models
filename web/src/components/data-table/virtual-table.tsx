@@ -1,5 +1,5 @@
-import type { Cell, Header, HeaderGroup, Row, Table } from "@tanstack/react-table";
 import { flexRender } from "@tanstack/react-table";
+import type { LegacyCell, LegacyHeader, LegacyHeaderGroup, LegacyReactTable, LegacyRow } from "@tanstack/react-table/legacy";
 import type { VirtualItem, Virtualizer } from "@tanstack/react-virtual";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import type { JSX, RefObject } from "react";
@@ -38,7 +38,7 @@ interface TableHeadProps<TData extends ExportableData> {
     enableColumnResizing?: boolean;
     enableRowSelection?: boolean;
     enableStickyHeader?: boolean;
-    table: Table<TData>;
+    table: LegacyReactTable<TData>;
     virtualPaddingLeft: number;
     virtualPaddingRight: number;
 }
@@ -46,16 +46,16 @@ interface TableHeadProps<TData extends ExportableData> {
 interface TableHeadRowProps<TData extends ExportableData> {
     columnVirtualizer: Virtualizer<HTMLDivElement, HTMLTableCellElement>;
     enableColumnResizing?: boolean;
-    headerGroup: HeaderGroup<TData>;
-    table: Table<TData>;
+    headerGroup: LegacyHeaderGroup<TData>;
+    table: LegacyReactTable<TData>;
     virtualPaddingLeft: number;
     virtualPaddingRight: number;
 }
 
 interface TableHeadCellProps<TData extends ExportableData> {
     enableColumnResizing?: boolean;
-    header: Header<TData, unknown>;
-    table: Table<TData>;
+    header: LegacyHeader<TData, unknown>;
+    table: LegacyReactTable<TData>;
 }
 
 interface TableBodyProps<TData extends ExportableData> {
@@ -64,7 +64,7 @@ interface TableBodyProps<TData extends ExportableData> {
     enableClickRowSelect?: boolean;
     enableRowSelection?: boolean;
     enableStickyHeader?: boolean;
-    table: Table<TData>;
+    table: LegacyReactTable<TData>;
     tableContainerRef: RefObject<HTMLDivElement | null>;
     virtualizationOptions: VirtualizationOptions;
     virtualPaddingLeft: number;
@@ -74,7 +74,7 @@ interface TableBodyProps<TData extends ExportableData> {
 interface TableBodyRowProps<TData extends ExportableData> {
     columnVirtualizer: Virtualizer<HTMLDivElement, HTMLTableCellElement>;
     enableClickRowSelect?: boolean;
-    row: Row<TData>;
+    row: LegacyRow<TData>;
     rowVirtualizer: Virtualizer<HTMLDivElement, HTMLTableRowElement>;
     virtualPaddingLeft: number;
     virtualPaddingRight: number;
@@ -82,7 +82,7 @@ interface TableBodyRowProps<TData extends ExportableData> {
 }
 
 interface TableBodyCellProps<TData extends ExportableData> {
-    cell: Cell<TData, unknown>;
+    cell: LegacyCell<TData, unknown>;
     cellIndex: number;
 }
 
@@ -312,7 +312,7 @@ const TableBody = <TData extends ExportableData>({
             }}
         >
             {virtualRows.map((virtualRow) => {
-                const row = rows[virtualRow.index] as Row<TData>;
+                const row = rows[virtualRow.index] as LegacyRow<TData>;
 
                 // Include sorting state in key to force re-render when sorting changes
                 const sortingState = table

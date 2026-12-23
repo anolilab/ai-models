@@ -1,17 +1,18 @@
-import type { ColumnDef, ColumnFiltersState } from "@tanstack/react-table";
+import type { ColumnFiltersState, RowData } from "@tanstack/react-table";
+import type { LegacyColumnDef } from "@tanstack/react-table/legacy";
 
 import type { Column, FilterModel, FiltersState } from "../../core/types";
 import { multiOptionFilterFn, optionFilterFn } from "../../lib/filter-fns";
 import { isColumnOption, isColumnOptionArray, isStringArray } from "../../lib/helpers";
 import { dateFilterFn, numberFilterFn, textFilterFn } from "./filter-fns";
 
-interface CreateTSTColumns<TData> {
-    columns: ColumnDef<TData, any>[];
+interface CreateTSTColumns<TData extends RowData> {
+    columns: LegacyColumnDef<TData, any>[];
     configs: Column<TData>[];
 }
 
-export const createTSTColumns = <TData,>({ columns, configs }: CreateTSTColumns<TData>) => {
-    const _cols: ColumnDef<TData>[] = [];
+export const createTSTColumns = <TData extends RowData,>({ columns, configs }: CreateTSTColumns<TData>) => {
+    const _cols: LegacyColumnDef<TData>[] = [];
 
     for (const col of columns) {
         // Get the column filter config for this column
