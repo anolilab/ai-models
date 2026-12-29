@@ -139,7 +139,7 @@
         "eslint-plugin-zod": "^5.6.2",
         "prettier": "3.10.3",
         "publint": "^0.3.25",
-        "puppeteer": "~25.12.0",
+        "puppeteer": "~25.19.0",
         "rss-parser": "3.13.0",
         "secretlint": "15.1.0",
         "semantic-release": "^26.0.3",
