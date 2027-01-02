@@ -94,7 +94,7 @@
         "@testing-library/user-event": "^14.6.15",
         "@types/react": "^19.3.4",
         "@types/react-dom": "^19.3.0",
-        "@visulima/vite-overlay": "2.0.42",
+        "@visulima/vite-overlay": "2.0.43",
         "@vitejs/plugin-react": "^6.3.1",
         "babel-plugin-react-compiler": "19.1.0-rc.3",
         "eslint": "^10.17.0",
